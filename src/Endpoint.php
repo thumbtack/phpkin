@@ -41,6 +41,10 @@ class Endpoint
     /**
      * Converts Endpoint to array
      *
+     * The port is stored as a digit string but emitted as an integer, as the
+     * Zipkin v1 JSON format defines it. Strict parsers such as the
+     * OpenTelemetry Collector's zipkin receiver reject a string port with 400.
+     *
      * @return array
      */
     public function toArray()
@@ -48,7 +52,7 @@ class Endpoint
         return [
             'serviceName' => $this->serviceName,
             'ipv4' => $this->ip,
-            'port' => $this->port
+            'port' => (int) $this->port
         ];
     }
 
